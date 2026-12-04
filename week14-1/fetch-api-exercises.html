@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Fetch API · Week 14</title>
+
+    <style>
+* { box-sizing: border-box; }
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #183c38; background: #edf5f0; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { min-width: 320px; min-height: 100vh; margin: 0; padding: 28px 16px; background: radial-gradient(ellipse at 12% 0%, #d9eee0, transparent 36rem), #edf5f0; line-height: 1.7; }
+.container { width: min(100%, 880px); margin: auto; }
+.back-link { display: inline-flex; margin: 0 0 17px; color: #187960; font-size: 12px; font-weight: 800; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+header { margin-bottom: 18px; padding: clamp(27px, 5vw, 45px); border: 1px solid rgba(255,255,255,.17); border-radius: 25px; background: radial-gradient(circle at 87% 25%, rgba(204,239,160,.21), transparent 16rem), linear-gradient(125deg,#143e3c,#226b59); color: white; box-shadow: 0 18px 45px rgba(24,75,60,.13); }
+header::before { content: "WEB PROGRAMMING · WEEK 14"; display: block; margin-bottom: 9px; color: #d3f2a8; font-size: 10px; font-weight: 850; letter-spacing: .16em; }
+header h1 { margin: 0 0 7px; color: white; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -.06em; }
+header p { margin: 2px 0; color: #c6ddd3; font-size: 13px; }
+.exercise { margin: 13px 0; padding: clamp(20px, 4vw, 28px); border: 1px solid #dce8e0; border-radius: 18px; background: rgba(255,255,255,.9); box-shadow: 0 10px 26px rgba(34,64,54,.05); }
+.exercise h2 { margin: 0 0 13px; color: #176f5d; font-size: 17px; line-height: 1.4; letter-spacing: -.025em; }
+.exercise > p { color: #6d8178; font-size: 13px; }
+.answer { margin: 13px 0; padding: 14px 16px; border: 1px solid #deebe1; border-left: 4px solid #7cad62; border-radius: 0 11px 11px 0; background: #f5faf3; color: #62796d; font-size: 13px; line-height: 1.7; }
+.answer p { margin: 7px 0; }
+.answer p:first-child { margin-top: 0; }
+.answer p:last-child { margin-bottom: 0; }
+.highlight { color: #197661; font-weight: 800; }
+pre { overflow-x: auto; margin: 14px 0; padding: 17px; border: 1px solid #d8e5dc; border-radius: 12px; background: #f2f7f3; color: #36574c; font-size: 12px; line-height: 1.6; tab-size: 4; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 13px; margin-top: 17px; padding: 14px 8px; color: #82958c; font-size: 11px; text-align: center; }
+footer a { color: #187960; font-weight: 750; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 520px) { body { padding: 16px 12px; } header { border-radius: 20px; } pre { padding: 13px; font-size: 11px; } }
+</style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a class="back-link" href="index.html">← Open GitHub Repository Explorer</a>
+
+        <header>
+            <h1>React Fetch API</h1>
+            <p>Week 14_1 — Practice Exercises</p>
+            <p>Mahendra Acharya · Student ID 202537251</p>
+            <p>React Hooks, Fetch API and Asynchronous JavaScript</p>
+        </header>
+
+        <section class="exercise">
+            <h2>Exercise 1 — Why can't useEffect itself be async?</h2>
+
+            <div class="answer">
+                An async function always returns a Promise. React expects
+                the useEffect callback to return either nothing or a cleanup
+                function. Therefore, making the effect callback async can
+                cause problems because React cannot use the returned
+                Promise as a cleanup function.
+            </div>
+
+            <p>The solution is to define an inner async function and call it
+            inside useEffect.</p>
+
+            <pre><code>useEffect(() => {
+    async function loadData() {
+        const response = await fetch(url);
+        const data = await response.json();
+        setData(data);
+    }
+
+    loadData();
+}, []);</code></pre>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 2 — Fetch Post #1 from JSONPlaceholder</h2>
+
+            <p>This component fetches the first post when it mounts.
+            It displays the title, loading message or error message.</p>
+
+            <pre><code>function PostDetail() {
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const load = async () => {
+            try {
+                const res = await fetch(
+                    'https://jsonplaceholder.typicode.com/posts/1',
+                    { signal: controller.signal }
+                );
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                setPost(data);
+
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    setError(e.message);
+                }
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        load();
+
+        return () => controller.abort();
+    }, []);
+
+    if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+    if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+
+    return &lt;h2&gt;{post.title}&lt;/h2&gt;;
+}</code></pre>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 3 — JSON.parse() vs response.json()</h2>
+
+            <div class="answer">
+                <p><span class="highlight">response.json()</span> is a
+                Fetch API method that reads the response body and parses
+                it as JSON. It returns a Promise.</p>
+
+                <p><span class="highlight">JSON.parse(text)</span> is a
+                synchronous JavaScript method that parses a JSON string
+                already stored in memory.</p>
+            </div>
+
+            <p><strong>JSON.parse() example:</strong></p>
+
+            <pre><code>const text = '{"name":"Mahendra"}';
+const data = JSON.parse(text);
+
+console.log(data.name);</code></pre>
+
+            <p><strong>response.json() example:</strong></p>
+
+            <pre><code>const response = await fetch(url);
+const data = await response.json();
+
+console.log(data);</code></pre>
+
+            <p>In a Fetch workflow, response.json() is the simpler choice.</p>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 4 — Check HTTP Status and Content-Type</h2>
+
+            <p>We can use the response status and headers to check
+            whether the server returned the expected data.</p>
+
+            <pre><code>const res = await fetch('/api/data');
+
+console.log(res.status);
+console.log(res.headers.get('content-type'));
+
+if (!res.ok) {
+    throw new Error(`HTTP error: ${res.status}`);
+}
+
+const data = await res.json();</code></pre>
+
+            <div class="answer">
+                <p><strong>res.status:</strong> Returns the HTTP status code,
+                such as 200, 404 or 500.</p>
+
+                <p><strong>content-type:</strong> Shows the type of data
+                returned by the server.</p>
+
+                <p><strong>res.ok:</strong> Returns true for successful
+                HTTP status codes from 200 to 299.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Mahendra Acharya · Student ID 202537251</p>
+            <a href="https://github.com/mahendraacharya045-byte/web-programming/tree/main/week11-2" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+        </footer>
+
+    </div>
+</body>
+</html>
