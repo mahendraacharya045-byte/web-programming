@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 · React Router Practice Exercises</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; padding: 28px 16px; background: radial-gradient(ellipse at 12% 0%, #e0eee6, transparent 34rem), #f2f6f3; color: #263d38; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; }
+        .container { width: min(100%, 880px); margin: auto; }
+        .back-link { display: inline-flex; margin: 0 0 19px; color: #167c68; font-size: 12px; font-weight: 750; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        header { margin-bottom: 25px; padding: clamp(26px, 5vw, 42px); border: 1px solid #d3e3d9; border-radius: 24px; background: linear-gradient(125deg, #173c3d, #23675b); color: white; box-shadow: 0 18px 45px rgba(24,75,60,.13); }
+        header::before { content: "WEEK 13 · ROUTING"; display: block; margin-bottom: 8px; color: #d1efa7; font-size: 10px; font-weight: 850; letter-spacing: .16em; }
+        header h1 { margin: 0 0 8px; color: white; font-size: clamp(28px, 5vw, 40px); line-height: 1.14; letter-spacing: -.055em; }
+        header p { margin: 0; color: #c6ddd3; font-size: 13px; }
+        .exercise { margin: 14px 0; padding: clamp(20px, 4vw, 28px); border: 1px solid #dce7e0; border-radius: 18px; background: rgba(255,255,255,.9); box-shadow: 0 10px 28px rgba(34,64,54,.05); }
+        .exercise h2 { margin: 0 0 13px; color: #167c68; font-size: 17px; letter-spacing: -.025em; }
+        .question { margin: 0 0 13px; color: #28443e; font-size: 14px; font-weight: 750; line-height: 1.55; }
+        .answer { color: #6c8078; font-size: 13px; line-height: 1.7; }
+        .answer p { margin: 8px 0; }
+        .answer strong { color: #315d50; }
+        code { color: #137561; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; overflow-wrap: anywhere; }
+        pre { overflow-x: auto; margin: 14px 0; padding: 17px; border: 1px solid #dce9e1; border-radius: 12px; background: #f3f8f4; line-height: 1.55; }
+        pre code { color: #36574c; font-size: 12px; white-space: pre; }
+        .note { margin-top: 12px !important; padding: 10px 12px; border-left: 3px solid #a5d477; border-radius: 0 8px 8px 0; background: #f5faee; color: #718369; font-size: 12px; }
+        footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 14px; margin-top: 19px; padding: 14px; color: #82958c; font-size: 11px; text-align: center; }
+        footer a { color: #167c68; font-weight: 750; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media (max-width: 520px) { body { padding: 16px 12px; } header { border-radius: 19px; } pre { padding: 13px; } }
+      </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="course-catalog/dist/index.html" class="back-link">← Open Course Catalog</a>
+
+        <header>
+            <h1>Week 13 · React Router Practice Exercises</h1>
+            <p>Web Programming · Mahendra Acharya · Student ID 202537251</p>
+        </header>
+
+        <section class="exercise">
+            <h2>Exercise 1</h2>
+
+            <p class="question">
+                What does &lt;Link to="/profile"&gt; do differently
+                from &lt;a href="/profile"&gt; in a React SPA?
+            </p>
+
+            <div class="answer">
+                <p>
+                    <strong>&lt;Link&gt;</strong> uses React Router to
+                    navigate between pages without reloading the entire
+                    browser page. It updates the URL and renders the
+                    matched component while preserving the React
+                    application state.
+                </p>
+
+                <p>
+                    <strong>&lt;a href&gt;</strong> performs a normal
+                    browser navigation. It requests the page again and
+                    reloads the entire application, which can cause
+                    React state to be lost.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 2</h2>
+
+            <p class="question">
+                You have a route
+                /products/:productId/reviews/:reviewId.
+                Write the useParams call to read both parameters.
+            </p>
+
+            <div class="answer">
+                <pre><code>import { useParams } from "react-router-dom";
+
+function ReviewDetail() {
+    const { productId, reviewId } = useParams();
+
+    return (
+        &lt;h2&gt;
+            Review {reviewId} for Product {productId}
+        &lt;/h2&gt;
+    );
+}</code></pre>
+
+                <p class="note">
+                    Note: useParams() returns route parameters as strings.
+                    Use Number(productId) if a number is needed.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 3</h2>
+
+            <p class="question">
+                After a form submission succeeds, you want to redirect
+                the user to /success and prevent them from going back
+                to the form with the browser back button. What navigation
+                call do you make?
+            </p>
+
+            <div class="answer">
+                <pre><code>const navigate = useNavigate();
+
+// After successful form submission:
+navigate("/success", { replace: true });</code></pre>
+
+                <p>
+                    The replace: true option replaces the current
+                    history entry instead of adding a new one.
+                    This means pressing the Back button skips the
+                    form page.
+                </p>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Exercise 4</h2>
+
+            <p class="question">
+                What is the purpose of the &lt;Outlet /&gt; component,
+                and where does it go?
+            </p>
+
+            <div class="answer">
+                <p>
+                    &lt;Outlet /&gt; is a placeholder used in a parent
+                    layout component. It displays the matched child
+                    route component.
+                </p>
+
+                <p>
+                    It is placed inside the layout component, usually
+                    between the navigation bar and footer. When a child
+                    route matches the URL, its component appears where
+                    &lt;Outlet /&gt; is placed.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Mahendra Acharya · Student ID 202537251 | Web Programming</p>
+        </footer>
+
+    </div>
+</body>
+</html>
