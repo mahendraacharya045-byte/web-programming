@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Practice Exercises | Week 14_2</title>
+
+    <style>
+        :root { color-scheme: dark; --bg:#080d1a; --panel:#111a2d; --line:#273650; --accent:#a78bfa; --text:#edf2ff; --muted:#a4b1c8; }
+        body { background:radial-gradient(ellipse at 50% -10%,#27345b 0,var(--bg) 48%); color:var(--text); line-height:1.7; }
+        .container { max-width:960px; }
+        .identity { color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+        .identity span { color:var(--accent); }
+        .identity a { color:var(--accent); }
+        h1 { font-size:clamp(2.2rem,6vw,3.5rem); letter-spacing:-.05em; margin:34px 0 4px; }
+        h1,h2 { color:var(--text); }
+        h2 { color:var(--accent); letter-spacing:-.02em; }
+        .card { background:linear-gradient(145deg,#151f34,#0f1728); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,4vw,32px); box-shadow:0 16px 40px #0003; }
+        .back { display:inline-block; color:#c4b5fd; padding:8px 12px; border:1px solid #7c64bd66; border-radius:999px; text-decoration:none; }
+        code { color:#c4b5fd; background:#090f1d; border-radius:6px; padding:3px 6px; }
+        pre { background:#090f1d; border:1px solid var(--line); border-radius:12px; color:#dce6fa; }
+        .answer { color:#d5deef; }
+        li { padding-left:3px; }
+        .live-link { background:linear-gradient(100deg,#a78bfa,#7c9cff); color:#0b1020; border-radius:10px; text-decoration:none; }
+        .live-link:hover { filter:brightness(1.12); }
+        a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #38bdf8;
+        }
+
+        .back {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .card {
+            background: #17243a;
+            padding: 24px;
+            margin: 24px 0;
+            border-radius: 12px;
+        }
+
+        pre {
+            background: #101827;
+            color: #38bdf8;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #38bdf8;
+        }
+
+        .answer {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a class="back" href="../../index.html">← Back to Assignments</a>
+
+        <p class="identity">MAHENDRA <span>· ID 202537251</span></p>
+        <h1>Node.js Practice Exercises</h1>
+        <p>Week 14_2 · Part 3 — Web Programming</p>
+
+        <!-- Exercise 1 -->
+        <div class="card">
+            <h2>Exercise 1: Synchronous vs Asynchronous File Reading</h2>
+
+            <p class="answer">
+                <strong>Question:</strong> What is the difference between
+                readFileSync() and readFile()?
+            </p>
+
+            <p>
+                <code>readFileSync()</code> blocks the Node.js process
+                until the file reading operation is completed.
+            </p>
+
+            <p>
+                Asynchronous <code>readFile()</code> does not block the
+                process. Node.js can continue handling other tasks while
+                the file is being read.
+            </p>
+
+            <p><strong>Example using synchronous reading:</strong></p>
+
+            <pre><code>const fs = require('fs');
+
+const data = fs.readFileSync('students.json', 'utf8');
+
+console.log(data);
+console.log('File reading completed');</code></pre>
+
+            <p><strong>Example using asynchronous reading:</strong></p>
+
+            <pre><code>const fs = require('fs');
+
+fs.readFile('students.json', 'utf8', function(err, data) {
+    if (err) {
+        console.log(err);
+        return;
+    }
+
+    console.log(data);
+});
+
+console.log('This runs before file reading finishes');</code></pre>
+
+            <p class="answer">
+                <strong>Answer:</strong> Synchronous reading waits for the
+                file operation to finish. Asynchronous reading allows
+                other code to run while waiting. Asynchronous methods
+                are generally preferred in Node.js servers.
+            </p>
+        </div>
+
+        <!-- Exercise 2 -->
+        <div class="card">
+            <h2>Exercise 2: module.exports vs exports</h2>
+
+            <p class="answer">
+                <strong>Question:</strong> What is the difference between
+                module.exports and exports?
+            </p>
+
+            <p>
+                <code>exports</code> initially references
+                <code>module.exports</code>. Adding properties to
+                exports works because both refer to the same object.
+            </p>
+
+            <p><strong>Example: Create a module named student.js</strong></p>
+
+            <pre><code>exports.name = "Mahendra";
+exports.major = "Computer Engineering";</code></pre>
+
+            <p><strong>Import the module in app.js:</strong></p>
+
+            <pre><code>const student = require('./student');
+
+console.log(student.name);
+console.log(student.major);</code></pre>
+
+            <p><strong>Exporting a single function:</strong></p>
+
+            <pre><code>module.exports = function() {
+    console.log("Hello Node.js!");
+};</code></pre>
+
+            <p class="answer">
+                <strong>Answer:</strong> Both can be used to export
+                properties. However, assigning a completely new value
+                should be done with <code>module.exports</code>.
+                Reassigning <code>exports</code> alone does not replace
+                the exported module.
+            </p>
+        </div>
+
+        <!-- Exercise 3 -->
+        <div class="card">
+            <h2>Exercise 3: List Files and Their Sizes</h2>
+
+            <p class="answer">
+                <strong>Task:</strong> Use fs/promises and path to
+                display the files and their sizes in the current directory.
+            </p>
+
+            <p><strong>Solution:</strong></p>
+
+            <pre><code>const fs = require('fs/promises');
+const path = require('path');
+
+async function listFiles() {
+    const files = await fs.readdir('.');
+
+    for (const file of files) {
+        const filePath = path.join('.', file);
+
+        const stat = await fs.stat(filePath);
+
+        if (stat.isFile()) {
+            console.log(file + ': ' + stat.size + ' bytes');
+        }
+    }
+}
+
+listFiles();</code></pre>
+
+            <p><strong>Explanation:</strong></p>
+
+            <ul>
+                <li><code>fs/promises</code> provides asynchronous file system methods.</li>
+                <li><code>readdir()</code> reads the names inside a directory.</li>
+                <li><code>path.join()</code> creates a file path.</li>
+                <li><code>stat()</code> gets information about a file.</li>
+                <li><code>isFile()</code> checks whether the item is a file.</li>
+                <li><code>size</code> gives the file size in bytes.</li>
+            </ul>
+
+            <p class="answer">
+                <strong>Result:</strong> The program displays each file
+                name and its size in the terminal.
+            </p>
+        </div>
+
+        <!-- Exercise 4 -->
+        <div class="card">
+            <h2>Exercise 4: Why Ignore node_modules?</h2>
+
+            <p class="answer">
+                <strong>Question:</strong> Why should node_modules
+                be included in .gitignore?
+            </p>
+
+            <p>
+                The <code>node_modules</code> folder contains the
+                dependencies installed by npm for a Node.js project.
+            </p>
+
+            <p><strong>Example .gitignore file:</strong></p>
+
+            <pre><code>node_modules/
+.env
+.DS_Store</code></pre>
+
+            <p><strong>Reasons to ignore node_modules:</strong></p>
+
+            <ul>
+                <li>It contains many files and can make the repository very large.</li>
+                <li>Dependencies can be installed again using <code>npm install</code>.</li>
+                <li>It makes cloning and downloading the repository faster.</li>
+                <li>Some packages may contain platform-specific files.</li>
+            </ul>
+
+            <p class="answer">
+                <strong>Answer:</strong> We add
+                <code>node_modules/</code> to <code>.gitignore</code>
+                to prevent uploading unnecessary dependency files to GitHub.
+                The project can restore them using npm install.
+            </p>
+        </div>
+
+        <p class="identity">Mahendra · ID 202537251 · <a href="https://github.com/mahendraacharya045-byte/web-programming">GitHub repository</a></p>
+
+    </div>
+</body>
+</html>

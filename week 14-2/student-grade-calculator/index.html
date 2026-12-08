@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator | Mahendra</title>
+
+    <style>
+        :root { color-scheme: dark; --bg: #080d1a; --panel: #111a2d; --panel2: #17233a; --line: #273650; --accent: #a78bfa; --text: #edf2ff; --muted: #a4b1c8; }
+        body { background: radial-gradient(ellipse at 50% -10%, #27345b 0, var(--bg) 48%); color: var(--text); }
+        header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(16px); background: #080d1add; border-color: var(--line); }
+        .logo { color: var(--text); letter-spacing: -.04em; }
+        .logo small { display:block; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+        header a, .hero p, .info-card small, .section p, ul, td, .calculator label { color: var(--muted); }
+        .hero { background: transparent; border: 0; padding: 76px 20px 46px; }
+        .tag { color: #d6c8ff; border-color: #7c64bd; background:#a78bfa18; letter-spacing:.12em; }
+        .hero h1 span, h2, .section h2, .info-card strong, .highlight, .grade, th { color: var(--accent); }
+        .container { max-width: 1080px; }
+        .overview { gap: 18px; }
+        .info-card, .section { background: linear-gradient(145deg, #151f34, #0f1728); border:1px solid var(--line); border-radius:18px; box-shadow:0 16px 40px #0003; }
+        .info-card { padding:24px; }
+        .section { padding:30px; }
+        pre, .calculator input { background:#090f1d; border-color:var(--line); border-radius:12px; }
+        .note, #result { background:#a78bfa12; border-color:var(--accent); }
+        th { background:#1a2540; } th,td { border-color:var(--line); }
+        tr:hover { background:#a78bfa0d; }
+        .calculator button, .github-button { background:linear-gradient(100deg,#a78bfa,#7c9cff); color:#0b1020; border-radius:10px; }
+        .calculator button:hover, .github-button:hover { filter:brightness(1.12); }
+        .secondary { background:#283651 !important; color:var(--text) !important; }
+        footer { border-color:var(--line); }
+        input:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #e5eaf3;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101827;
+            border-bottom: 1px solid #26364d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #dce6f5;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 55px;
+            background: #111c2e;
+            border-bottom: 1px solid #26364d;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #aebbd0;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .info-card, .section {
+            background: #17243a;
+            border: 1px solid #293b55;
+            border-radius: 12px;
+        }
+
+        .info-card {
+            padding: 20px;
+        }
+
+        .info-card small {
+            display: block;
+            color: #91a2ba;
+            margin-bottom: 6px;
+        }
+
+        .info-card strong {
+            color: #38bdf8;
+            font-size: 17px;
+        }
+
+        .section {
+            padding: 27px;
+            margin-bottom: 23px;
+        }
+
+        .section h2 {
+            color: #38bdf8;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .section p {
+            color: #c4cfdf;
+            margin-bottom: 14px;
+        }
+
+        .step {
+            color: #38bdf8;
+            margin-right: 8px;
+        }
+
+        pre {
+            background: #0b1220;
+            border: 1px solid #293b55;
+            border-radius: 9px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-top: 15px;
+            color: #dce9f8;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .highlight, .grade {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #102b40;
+            border-left: 3px solid #38bdf8;
+            padding: 15px;
+            border-radius: 5px;
+            color: #d5e7f7;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #304158;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #111c2e;
+        }
+
+        td {
+            color: #dce6f5;
+        }
+
+        tr:hover {
+            background: #1d304b;
+        }
+
+        ul {
+            padding-left: 22px;
+            color: #c4cfdf;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .calculator input {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 15px;
+            background: #0b1220;
+            border: 1px solid #304158;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .calculator label {
+            color: #c4cfdf;
+        }
+
+        .calculator button, .github-button {
+            display: inline-block;
+            background: #38bdf8;
+            color: #101827;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 8px 5px 8px 0;
+        }
+
+        .calculator button:hover, .github-button:hover {
+            background: #7dd3fc;
+        }
+
+        .secondary {
+            background: #304158 !important;
+            color: white !important;
+        }
+
+        #message {
+            margin-top: 12px;
+            color: #fca5a5;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #102b40;
+            border-radius: 9px;
+            border: 1px solid #38bdf8;
+        }
+
+        #result h3 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #8192aa;
+            border-top: 1px solid #26364d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 9px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Mahendra <small>ID 202537251</small></div>
+        <a href="https://github.com/mahendraacharya045-byte/web-programming">
+            My GitHub Repository
+        </a>
+    </header>
+
+    <section class="hero">
+        <span class="tag">WEB PROGRAMMING · WEEK 14_2</span>
+        <h1>Student <span>Grade Calculator</span></h1>
+        <p>
+            A Node.js practice project using JSON files, the File System
+            module, array methods, and conditional statements.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <div class="overview">
+            <div class="info-card">
+                <small>PROJECT TYPE</small>
+                <strong>Node.js Practice</strong>
+            </div>
+
+            <div class="info-card">
+                <small>SUBJECTS</small>
+                <strong>3 Scores per Student</strong>
+            </div>
+
+            <div class="info-card">
+                <small>MAIN CONCEPTS</small>
+                <strong>JSON & File System</strong>
+            </div>
+        </div>
+
+        <!-- Interactive Calculator -->
+        <section class="section calculator">
+            <h2>Try the Grade Calculator</h2>
+            <p>
+                Enter a student's name and three subject scores.
+                The calculator will automatically calculate the average
+                and assign a letter grade.
+            </p>
+
+            <form id="gradeForm">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter student name" required>
+
+                <label for="score1">Subject 1 Score (0–100)</label>
+                <input type="number" id="score1"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <label for="score2">Subject 2 Score (0–100)</label>
+                <input type="number" id="score2"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <label for="score3">Subject 3 Score (0–100)</label>
+                <input type="number" id="score3"
+                       min="0" max="100" step="any"
+                       placeholder="Enter score" required>
+
+                <button type="submit">Calculate Grade</button>
+                <button type="reset" class="secondary">Clear</button>
+            </form>
+
+            <p id="message"></p>
+
+            <div id="result">
+                <h3>Calculation Result</h3>
+                <p id="resultName"></p>
+                <p id="resultAverage"></p>
+                <p id="resultGrade"></p>
+            </div>
+        </section>
+
+        <!-- Student Results Table -->
+        <section class="section">
+            <h2>Student Results</h2>
+            <p>Results calculated during this visit appear below.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTable">
+                    <tr>
+                        <td colspan="3">No new calculations yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="button" class="calculator secondary"
+                    id="clearResults">
+                Clear Results
+            </button>
+        </section>
+
+        <section class="section">
+            <h2>Project Overview</h2>
+            <p>
+                In this project, I created a Student Grade Calculator using
+                Node.js. The original program reads student information
+                from a JSON file, calculates the average score of each
+                student, assigns a grade, and saves the results into
+                another JSON file.
+            </p>
+
+            <div class="note">
+                <strong class="highlight">Objective:</strong>
+                Practice file handling, JSON data, array methods,
+                and basic JavaScript calculations.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">01.</span> Student Data</h2>
+            <p>
+                I created students.json to store names and scores
+                for five students.
+            </p>
+
+            <pre><code>[
+  {
+    "name": "Mahendra Acharya",
+    "scores": [85, 92, 78]
+  },
+  {
+    "name": "Asiwin Khanal",
+    "scores": [95, 88, 97]
+  },
+  {
+    "name": "Saiman Silwal",
+    "scores": [72, 68, 75]
+  },
+  {
+    "name": "Aayush Panday",
+    "scores": [55, 62, 58]
+  },
+  {
+    "name": "Mahendra Acharya",
+    "scores": [90, 94, 88]
+  }
+]</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">02.</span> Read the JSON File</h2>
+            <p>
+                The Node.js File System module reads the student data.
+                JSON.parse() converts JSON text into JavaScript objects.
+            </p>
+
+            <pre><code>const fs = require('fs');
+
+const data = fs.readFileSync('students.json', 'utf8');
+const students = JSON.parse(data);</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">03.</span> Calculate Average and Grade</h2>
+            <p>
+                I used map() to process each student and reduce()
+                to calculate the total score. Then I used if-else
+                conditions to assign a grade.
+            </p>
+
+            <pre><code>const total = student.scores.reduce(
+    (sum, score) => sum + score, 0
+);
+
+const average = total / student.scores.length;
+
+let grade;
+
+if (average >= 90) {
+    grade = 'A';
+} else if (average >= 80) {
+    grade = 'B';
+} else if (average >= 70) {
+    grade = 'C';
+} else if (average >= 60) {
+    grade = 'D';
+} else {
+    grade = 'F';
+}</code></pre>
+        </section>
+
+        <section class="section">
+            <h2><span class="step">04.</span> Save the Results</h2>
+            <p>
+                The original Node.js program uses writeFileSync()
+                to save results in grades.json.
+            </p>
+
+            <pre><code>fs.writeFileSync(
+    'grades.json',
+    JSON.stringify(results, null, 2)
+);
+
+console.table(results);</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>Original Node.js Results</h2>
+            <p>
+                These are the results generated by the original
+                Node.js program using the five sample students.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mahendra Acharya</td><td>85.00</td><td class="grade">B</td></tr>
+                    <tr><td>Asiwin Khanal</td><td>93.33</td><td class="grade">A</td></tr>
+                    <tr><td>Saiman Silwal</td><td>71.67</td><td class="grade">C</td></tr>
+                    <tr><td>Aayush Panday</td><td>58.33</td><td class="grade">F</td></tr>
+                    <tr><td>Mahendra Acharya</td><td>90.67</td><td class="grade">A</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>What I Learned</h2>
+            <ul>
+                <li>How to read and write files using Node.js.</li>
+                <li>How to work with JSON.parse() and JSON.stringify().</li>
+                <li>How to use map() and reduce() with arrays.</li>
+                <li>How to calculate averages using JavaScript.</li>
+                <li>How to assign grades using if-else conditions.</li>
+                <li>How to create an interactive form using JavaScript.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Project Files</h2>
+            <ul>
+                <li>students.json — Original student data</li>
+                <li>grades.js — Node.js grade calculation program</li>
+                <li>grades.json — Generated results</li>
+                <li>index.html — Project documentation and web calculator</li>
+            </ul>
+
+            <a class="github-button"
+               href="https://github.com/mahendraacharya045-byte/web-programming"
+               target="_blank">
+                View Source Code on GitHub
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        Mahendra · ID 202537251 · Web Programming · Week 14_2
+    </footer>
+
+    <script>
+        const gradeForm = document.getElementById('gradeForm');
+        const resultsTable = document.getElementById('resultsTable');
+        const message = document.getElementById('message');
+        const result = document.getElementById('result');
+
+        let results = [];
+
+        function calculateGrade(average) {
+            if (average >= 90) {
+                return 'A';
+            } else if (average >= 80) {
+                return 'B';
+            } else if (average >= 70) {
+                return 'C';
+            } else if (average >= 60) {
+                return 'D';
+            } else {
+                return 'F';
+            }
+        }
+
+        gradeForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+
+            const score1 = Number(document.getElementById('score1').value);
+            const score2 = Number(document.getElementById('score2').value);
+            const score3 = Number(document.getElementById('score3').value);
+
+            if (name === '') {
+                message.textContent = 'Please enter a student name.';
+                return;
+            }
+
+            if (
+                score1 < 0 || score1 > 100 ||
+                score2 < 0 || score2 > 100 ||
+                score3 < 0 || score3 > 100
+            ) {
+                message.textContent = 'Scores must be between 0 and 100.';
+                return;
+            }
+
+            const total = score1 + score2 + score3;
+            const average = total / 3;
+            const grade = calculateGrade(average);
+
+            const student = {
+                name: name,
+                average: average.toFixed(2),
+                grade: grade
+            };
+
+            results.push(student);
+
+            document.getElementById('resultName').textContent =
+                'Student: ' + student.name;
+
+            document.getElementById('resultAverage').textContent =
+                'Average: ' + student.average;
+
+            document.getElementById('resultGrade').textContent =
+                'Grade: ' + student.grade;
+
+            result.style.display = 'block';
+            message.textContent = '';
+
+            displayResults();
+        });
+
+        function displayResults() {
+            resultsTable.innerHTML = '';
+
+            results.forEach(function(student) {
+                const row = document.createElement('tr');
+
+                const nameCell = document.createElement('td');
+                nameCell.textContent = student.name;
+
+                const averageCell = document.createElement('td');
+                averageCell.textContent = student.average;
+
+                const gradeCell = document.createElement('td');
+                gradeCell.textContent = student.grade;
+                gradeCell.className = 'grade';
+
+                row.appendChild(nameCell);
+                row.appendChild(averageCell);
+                row.appendChild(gradeCell);
+
+                resultsTable.appendChild(row);
+            });
+        }
+
+        document.getElementById('clearResults').addEventListener('click', function() {
+            results = [];
+            resultsTable.innerHTML =
+                '<tr><td colspan="3">No new calculations yet.</td></tr>';
+            result.style.display = 'none';
+            message.textContent = '';
+        });
+
+        gradeForm.addEventListener('reset', function() {
+            message.textContent = '';
+            result.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Server | Week 14_2</title>
+    <style>
+        :root { color-scheme: dark; --bg:#080d1a; --panel:#111a2d; --line:#273650; --accent:#a78bfa; --text:#edf2ff; --muted:#a4b1c8; }
+        body { background:radial-gradient(ellipse at 50% -10%,#27345b 0,var(--bg) 48%); color:var(--text); line-height:1.7; }
+        .container { max-width:960px; }
+        .identity { color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+        .identity span { color:var(--accent); }
+        .identity a { color:var(--accent); }
+        h1 { font-size:clamp(2.2rem,6vw,3.5rem); letter-spacing:-.05em; margin:34px 0 4px; }
+        h1,h2 { color:var(--text); }
+        h2 { color:var(--accent); letter-spacing:-.02em; }
+        .card { background:linear-gradient(145deg,#151f34,#0f1728); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,4vw,32px); box-shadow:0 16px 40px #0003; }
+        .back { display:inline-block; color:#c4b5fd; padding:8px 12px; border:1px solid #7c64bd66; border-radius:999px; text-decoration:none; }
+        code { color:#c4b5fd; background:#090f1d; border-radius:6px; padding:3px 6px; }
+        pre { background:#090f1d; border:1px solid var(--line); border-radius:12px; color:#dce6fa; }
+        .answer { color:#d5deef; }
+        li { padding-left:3px; }
+        .live-link { background:linear-gradient(100deg,#a78bfa,#7c9cff); color:#0b1020; border-radius:10px; text-decoration:none; }
+        .live-link:hover { filter:brightness(1.12); }
+        a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #17243a;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 12px;
+        }
+
+        code {
+            color: #38bdf8;
+            background: #101827;
+            padding: 4px 8px;
+            border-radius: 5px;
+        }
+
+        li {
+            margin: 12px 0;
+        }
+
+        .back {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        .live-link {
+    display: inline-block;
+    background: #38bdf8;
+    color: #101827;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.live-link:hover {
+    background: #7dd3fc;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="../../index.html">← Back to Assignments</a>
+
+        <p class="identity">MAHENDRA <span>· ID 202537251</span></p>
+        <h1>Node.js Server</h1>
+        <p>Week 14_2 · Part 1 — Web Programming</p>
+
+        <div class="card">
+            <h2>Project Overview</h2>
+            <p>
+                This project demonstrates a basic Node.js web server
+                using the built-in HTTP module. It handles different
+                routes and returns responses to browser requests.
+            </p>
+        </div>
+<div class="card">
+    <h2>Live Node.js Server</h2>
+    <p>Try the deployed Node.js server and explore its routes.</p>
+    <a class="live-link"
+       href="https://week14-2-node-server.onrender.com/"
+       target="_blank">
+        Open Live Server →
+    </a>
+</div>
+        <div class="card">
+            <h2>Server Features</h2>
+            <ul>
+                <li><code>/</code> — Displays a welcome message.</li>
+                <li><code>/time</code> — Displays the current server time.</li>
+                <li><code>/data</code> — Reads and returns JSON data from a file.</li>
+                <li><code>404</code> — Handles unknown routes.</li>
+                <li><code>dotenv</code> — Loads the server port from an environment file.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Technologies Used</h2>
+            <p>Node.js · HTTP · File System · JSON · dotenv</p>
+        </div>
+
+        <div class="card">
+            <h2>How to Run</h2>
+            <p>Install dependencies:</p>
+            <code>npm install</code>
+            <p>Start the server:</p>
+            <code>npm start</code>
+            <p>
+    Open <a href="http://localhost:3000" target="_blank">
+        <code>http://localhost:3000</code>
+    </a> in your browser.
+</p>
+        </div>
+        <p class="identity">Mahendra · ID 202537251 · <a href="https://github.com/mahendraacharya045-byte/web-programming">GitHub repository</a></p>
+    </div>
+</body>
+</html>

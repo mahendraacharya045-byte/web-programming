@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "title": "Student Budget Tracker",
+    "description": "A web application for tracking income, expenses, and monthly budgets.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "Frontend",
+    "github": "https://github.com/mahendraacharya045-byte/web-programming"
+  },
+  {
+    "id": 2,
+    "title": "Node.js Server",
+    "description": "A Node.js HTTP server using built-in modules, routes, and JSON file handling.",
+    "technologies": [
+      "Node.js",
+      "JavaScript",
+      "HTTP",
+      "File System"
+    ],
+    "category": "Backend",
+    "github": "https://github.com/mahendraacharya045-byte/web-programming"
+  },
+  {
+    "id": 3,
+    "title": "React Portfolio",
+    "description": "My personal portfolio showcasing my skills, projects, and learning journey.",
+    "technologies": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "category": "Frontend",
+    "github": "https://github.com/mahendraacharya045-byte/web-programming"
+  }
+]
