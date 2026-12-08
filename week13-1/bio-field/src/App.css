@@ -1,0 +1,8 @@
+/* Bio Field visual refresh */
+
+.bio-container { max-width: 650px; }
+.bio-field textarea { min-height: 150px; }
+.bio-footer { align-items: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.bio-footer .warning { color: #b54036; }
+.bio-field button { margin-top: 21px; }
+
