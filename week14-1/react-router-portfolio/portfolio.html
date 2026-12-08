@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Mahendra Acharya, Computer Engineering student at Gachon University.">
+<title>Mahendra Acharya | Portfolio</title>
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+</script>
+<style>
+  :root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--text:#edf2ff;--muted:#9ba8c7;--line:#2a3756;--accent:#8fa8ff;--mint:#5ce1c6;--error:#ff8d8d;--on-accent:#0b1020}
+  :root[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--panel:#ffffff;--text:#14192b;--muted:#4a5470;--line:#cfd6e6;--accent:#2f4bd1;--mint:#2f4bd1;--error:#b00020;--on-accent:#ffffff}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+  .wrap{width:min(960px,calc(100% - 40px));margin:0 auto}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--panel);color:var(--text);padding:10px 16px;border-radius:8px;z-index:10}
+  .skip:focus{left:8px}
+  .site-header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-weight:800;text-decoration:none;color:var(--text)}
+  nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--text)}
+  nav a:hover{background:var(--panel)}
+  .toggle{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+  .hero{display:flex;align-items:center;gap:32px;padding:56px 0 40px}
+  .photo{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--mint);background:var(--panel);flex:none}
+  h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;letter-spacing:-.03em}
+  .hero p{margin:8px 0 0;color:var(--muted)}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 16px;font-size:1.5rem}
+  .about p{max-width:65ch;margin:0 0 12px;color:var(--muted)}
+
+  /* Skills */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .chip-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+  .chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+  .skills li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px}
+
+  /* Projects */
+  .controls{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+  .field{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}
+  .field label{font-size:.9rem;color:var(--muted)}
+  input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit}
+  textarea{min-height:120px;resize:vertical}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{margin:0 0 6px;font-size:1.1rem}
+  .card p{margin:0;color:var(--muted)}
+  .meta{margin-top:10px!important;font-size:.85rem}
+  .status{color:var(--muted);margin:12px 0 0}
+  .status.error,.err{color:var(--error)}
+
+  /* Contact */
+  form{display:grid;gap:16px;max-width:560px}
+  .err{font-size:.9rem;margin:0}
+  .submit{justify-self:start;min-height:44px;padding:0 24px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+
+  /* React indicator */
+  .react-badge{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+  .rb-label{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--mint);border-radius:999px;background:var(--panel);font-weight:600}
+  .rb-label svg{width:22px;height:22px;color:var(--mint)}
+  .show-react [data-react]{position:relative;outline:2px dashed var(--mint);outline-offset:6px;margin-top:20px}
+  .show-react [data-react]::before{content:"<" attr(data-react) " />";position:absolute;top:-34px;left:0;padding:2px 10px;border-radius:6px;background:var(--mint);color:var(--on-accent);font:600 .8rem ui-monospace,Menlo,Consolas,monospace;z-index:2}
+  .show-react #react-theme{margin-top:0}
+  .show-react #react-theme::before{top:auto;bottom:-34px}
+  .site-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:20px;padding-top:36px}.photo{width:120px;height:120px}.bar{justify-content:center}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<!-- React and htm (JSX alternative, no build step). Pinned versions. -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Mahendra Acharya</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#repos">GitHub</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://mahendraacharya045-byte.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Live portfolio ↗</a></li>
+      </ul>
+    </nav>
+    <!-- React mounts here. The static button is the no-JavaScript fallback. -->
+    <div id="react-theme"><button class="toggle" type="button" disabled>Theme toggle</button></div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" id="top" style="border-top:0">
+    <img class="photo" src="photo.jpeg" alt="Portrait of Mahendra Acharya" width="160" height="160">
+    <div>
+      <h1>Mahendra Acharya</h1>
+      <p>Computer Engineering student at Gachon University, 3rd semester</p>
+      <p><a href="https://github.com/mahendraacharya045-byte">GitHub profile</a> · <a href="https://mahendraacharya045-byte.github.io/web-programming/">Web Programming course hub</a></p>
+      <div id="react-badge"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About me</h2>
+    <p>I am a Computer Engineering student at Gachon University. This semester I am learning web programming, building small projects each week, from API apps to forms and an accessibility report.</p>
+    <p>I use Git and GitHub to track my work, and I care about fast, accessible pages. I recently improved my course site's Lighthouse Performance score from 99 to 100.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <!-- Static fallback; React replaces it with a filterable version -->
+    <div id="react-skills">
+      <ul class="skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Fetch and web APIs</li><li>Git and GitHub</li><li>Accessibility</li><li>Web performance</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Course projects</h2>
+    <div id="react-projects">
+      <div class="cards">
+        <a class="card" href="https://mahendraacharya045-byte.github.io/web-programming/week6/pokemon.html"><h3>Pokemon explorer</h3><p>Week 6: fetches data from a public API and renders it on the page.</p></a>
+        <a class="card" href="https://mahendraacharya045-byte.github.io/web-programming/Week8/Upgraded_registration.html"><h3>Student registration form</h3><p>Week 8: a styled, validated registration form.</p></a>
+        <a class="card" href="https://mahendraacharya045-byte.github.io/web-programming/week9-2/report.html"><h3>Lighthouse optimization report</h3><p>Week 9: performance score improved from 99 to 100.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="repos" aria-labelledby="repos-h">
+    <h2 id="repos-h">Latest on GitHub</h2>
+    <div id="react-repos">
+      <p class="status"><a href="https://github.com/mahendraacharya045-byte?tab=repositories">Browse my repositories on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <div id="react-contact">
+      <p class="status">Enable JavaScript to use the contact form, or message me through my <a href="https://github.com/mahendraacharya045-byte">GitHub profile</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Built with HTML, CSS, JavaScript and React · Version controlled with Git · © 2026 Mahendra Acharya</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // If the CDN scripts failed to load, the static fallback content stays as is.
+  if (!window.React || !window.ReactDOM || !window.htm) return;
+
+  const { useState, useEffect, useMemo } = React;
+  const html = htm.bind(React.createElement);
+  const mount = (id, component) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.dataset.react = component.name; // used by the "Show React components" outlines
+    ReactDOM.createRoot(el).render(React.createElement(component));
+  };
+
+  /* ---------- React indicator: only appears when React is really running ---------- */
+  function ReactBadge() {
+    const [on, setOn] = useState(false);
+    useEffect(() => { document.body.classList.toggle('show-react', on); }, [on]);
+    return html`<div class="react-badge">
+      <span class="rb-label">
+        <svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+          <circle r="2" fill="currentColor" stroke="none" />
+          <ellipse rx="11" ry="4.2" />
+          <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+          <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+        </svg>
+        Built with React ${React.version}
+      </span>
+      <button class="chip-btn" type="button" aria-pressed=${on} onClick=${() => setOn(!on)}>
+        ${on ? 'Hide' : 'Show'} React components
+      </button>
+    </div>`;
+  }
+
+  /* ---------- Data: add one object per week and the page updates ---------- */
+  const GITHUB_USER = 'mahendraacharya045-byte';
+  const CONTACT_EMAIL = 'you@example.com'; // <- replace with your real email
+
+  const SKILLS = [
+    { name: 'HTML', group: 'Frontend' },
+    { name: 'CSS', group: 'Frontend' },
+    { name: 'JavaScript', group: 'Frontend' },
+    { name: 'React', group: 'Frontend' },
+    { name: 'Fetch and web APIs', group: 'Frontend' },
+    { name: 'Git and GitHub', group: 'Tools' },
+    { name: 'Accessibility', group: 'Quality' },
+    { name: 'Web performance', group: 'Quality' },
+  ];
+
+  const BASE = 'https://mahendraacharya045-byte.github.io/web-programming/';
+  const PROJECTS = [
+    { week: 6, title: 'Pokemon explorer', tag: 'API', url: BASE + 'week6/pokemon.html', text: 'Fetches data from a public API and renders it on the page.' },
+    { week: 8, title: 'Student registration form', tag: 'Forms', url: BASE + 'Week8/Upgraded_registration.html', text: 'A styled, validated registration form.' },
+    { week: 9, title: 'Lighthouse optimization report', tag: 'Performance', url: BASE + 'week9-2/report.html', text: 'Performance score improved from 99 to 100.' },
+  ];
+
+  /* ---------- Theme toggle ---------- */
+  function ThemeToggle() {
+    const [theme, setTheme] = useState(document.documentElement.dataset.theme || 'dark');
+    useEffect(() => {
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    }, [theme]);
+    const light = theme === 'light';
+    return html`<button class="toggle" type="button" aria-pressed=${light}
+      onClick=${() => setTheme(light ? 'dark' : 'light')}>
+      ${light ? 'Switch to dark mode' : 'Switch to light mode'}
+    </button>`;
+  }
+
+  /* ---------- Skills filter ---------- */
+  function Skills() {
+    const groups = ['All', ...new Set(SKILLS.map(s => s.group))];
+    const [active, setActive] = useState('All');
+    const shown = SKILLS.filter(s => active === 'All' || s.group === active);
+    return html`<div>
+      <div class="filters" role="group" aria-label="Filter skills by category">
+        ${groups.map(g => html`<button key=${g} type="button" class="chip-btn"
+          aria-pressed=${active === g} onClick=${() => setActive(g)}>${g}</button>`)}
+      </div>
+      <ul class="skills">${shown.map(s => html`<li key=${s.name}>${s.name}</li>`)}</ul>
+      <p class="sr-only" aria-live="polite">Showing ${shown.length} skills</p>
+    </div>`;
+  }
+
+  /* ---------- Projects: search + sort ---------- */
+  function ProjectCard({ p }) {
+    return html`<a class="card" href=${p.url}>
+      <h3>${p.title}</h3>
+      <p>Week ${p.week}: ${p.text}</p>
+      <p class="meta">${p.tag}</p>
+    </a>`;
+  }
+
+  function Projects() {
+    const [query, setQuery] = useState('');
+    const [sort, setSort] = useState('newest');
+    const shown = useMemo(() => {
+      const q = query.trim().toLowerCase();
+      return PROJECTS
+        .filter(p => !q || (p.title + ' ' + p.text + ' ' + p.tag).toLowerCase().includes(q))
+        .sort((a, b) => sort === 'newest' ? b.week - a.week
+          : sort === 'oldest' ? a.week - b.week
+          : a.title.localeCompare(b.title));
+    }, [query, sort]);
+    return html`<div>
+      <div class="controls">
+        <div class="field">
+          <label for="p-search">Search projects</label>
+          <input id="p-search" type="search" value=${query} onInput=${e => setQuery(e.target.value)} placeholder="Try API or form" />
+        </div>
+        <div class="field">
+          <label for="p-sort">Sort by</label>
+          <select id="p-sort" value=${sort} onChange=${e => setSort(e.target.value)}>
+            <option value="newest">Newest week first</option>
+            <option value="oldest">Oldest week first</option>
+            <option value="title">Title A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards">${shown.map(p => html`<${ProjectCard} key=${p.week} p=${p} />`)}</div>
+      <p class="status" aria-live="polite">${shown.length === 0 ? 'No projects match your search.' : shown.length + ' project' + (shown.length === 1 ? '' : 's') + ' shown'}</p>
+    </div>`;
+  }
+
+  /* ---------- Live GitHub repos ---------- */
+  function Repos() {
+    const [state, setState] = useState({ status: 'loading', repos: [] });
+    useEffect(() => {
+      const ctrl = new AbortController();
+      fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=6', { signal: ctrl.signal })
+        .then(r => { if (!r.ok) throw new Error('GitHub returned ' + r.status); return r.json(); })
+        .then(repos => setState({ status: 'ready', repos }))
+        .catch(err => { if (err.name !== 'AbortError') setState({ status: 'error', repos: [] }); });
+      return () => ctrl.abort();
+    }, []);
+
+    if (state.status === 'loading') return html`<p class="status" aria-live="polite">Loading repositories...</p>`;
+    if (state.status === 'error') return html`<p class="status error" role="alert">Could not load repositories right now. <a href=${'https://github.com/' + GITHUB_USER + '?tab=repositories'}>View them on GitHub</a>.</p>`;
+    if (state.repos.length === 0) return html`<p class="status">No public repositories yet.</p>`;
+    return html`<div class="cards">
+      ${state.repos.map(r => html`<a key=${r.id} class="card" href=${r.html_url}>
+        <h3>${r.name}</h3>
+        <p>${r.description || 'No description yet.'}</p>
+        <p class="meta">${r.language || 'Mixed'} · Updated ${new Date(r.pushed_at).toLocaleDateString('en-GB')}</p>
+      </a>`)}
+    </div>`;
+  }
+
+  /* ---------- Contact form (controlled inputs + validation) ---------- */
+  function validate(v) {
+    const e = {};
+    if (v.name.trim().length < 2) e.name = 'Enter your name (at least 2 characters).';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = 'Enter a valid email address, like name@example.com.';
+    if (v.message.trim().length < 10) e.message = 'Write a message of at least 10 characters.';
+    return e;
+  }
+
+  function Contact() {
+    const [values, setValues] = useState({ name: '', email: '', message: '' });
+    const [touched, setTouched] = useState({});
+    const [sent, setSent] = useState(false);
+    const errors = validate(values);
+    const set = k => e => { setSent(false); setValues({ ...values, [k]: e.target.value }); };
+    const blur = k => () => setTouched({ ...touched, [k]: true });
+
+    const onSubmit = e => {
+      e.preventDefault();
+      setTouched({ name: true, email: true, message: true });
+      if (Object.keys(errors).length) return;
+      const subject = encodeURIComponent('Portfolio message from ' + values.name);
+      const body = encodeURIComponent(values.message + '\n\nReply to: ' + values.email);
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+      setSent(true);
+    };
+
+    const field = (k, label, input) => html`<div class="field">
+      <label for=${'c-' + k}>${label}</label>
+      ${input}
+      ${touched[k] && errors[k] ? html`<p class="err" id=${'c-' + k + '-err'}>${errors[k]}</p>` : null}
+    </div>`;
+    const a11y = k => ({ id: 'c-' + k, value: values[k], onInput: set(k), onBlur: blur(k),
+      'aria-invalid': !!(touched[k] && errors[k]),
+      'aria-describedby': touched[k] && errors[k] ? 'c-' + k + '-err' : undefined });
+
+    return html`<form onSubmit=${onSubmit} noValidate>
+      ${field('name', 'Name', html`<input type="text" autocomplete="name" ...${a11y('name')} />`)}
+      ${field('email', 'Email', html`<input type="email" autocomplete="email" ...${a11y('email')} />`)}
+      ${field('message', 'Message', html`<textarea ...${a11y('message')}></textarea>`)}
+      <button class="submit" type="submit">Send message</button>
+      <p class="status" aria-live="polite">${sent ? 'Opening your email app to send the message.' : ''}</p>
+    </form>`;
+  }
+
+  mount('react-badge', ReactBadge);
+  mount('react-theme', ThemeToggle);
+  mount('react-skills', Skills);
+  mount('react-projects', Projects);
+  mount('react-repos', Repos);
+  mount('react-contact', Contact);
+});
+</script>
+</body>
+</html>
